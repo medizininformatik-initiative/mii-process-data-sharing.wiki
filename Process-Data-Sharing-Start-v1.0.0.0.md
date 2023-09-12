@@ -346,7 +346,7 @@ The individual parts of the command have the following meaning:
                 <system value="http://dsf.dev/sid/organization-identifier"/>
                 <!-- Example: <value value="uniklinikum-leipzig.de"/> -->
                 <!-- Example: <value value="ukdd.de"/> -->
-            	   <value value="<REPLACE-WITH-COS-IDENTIFIER>"/> 
+                <value value="<REPLACE-WITH-COS-IDENTIFIER>"/> 
             </identifier>
         </valueReference>
     </input>
