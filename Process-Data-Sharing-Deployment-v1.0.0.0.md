@@ -50,7 +50,7 @@ Deploying the data-sharing process plugin to the DSF involves copying the proces
 
 ## Configuration 
 
-- The configuration of the data-sharing process is described [here](Process-Data-Sharing-Configuration--v1.0.0.0).
+- The configuration of the data-sharing process is described [here](Process-Data-Sharing-Configuration-v1.0.0.0).
 
 
 ## Preparations & Starting the Data-Sharing Coordinate Process

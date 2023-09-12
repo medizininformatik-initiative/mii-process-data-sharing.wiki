@@ -227,129 +227,128 @@ The individual parts of the command have the following meaning:
 
 ```xml
 <Task xmlns="http://hl7.org/fhir">
-	<meta>
-		<profile value="http://medizininformatik-initiative.de/fhir/StructureDefinition/task-coordinate-data-sharing|1.0" />
-	</meta>
-	<identifier>
-		<system value="http://dsf.dev/sid/task-identifier"/>
-		<value value="http://medizininformatik-initiative.de/bpe/Process/coordinateDataSharing/1.0/coordinateDataSharing"/>
-	</identifier>
-	<instantiatesCanonical value="http://medizininformatik-initiative.de/bpe/Process/coordinateDataSharing|1.0" />
-	<status value="requested" />
-	<intent value="order" />
-	<!-- Example: <authoredOn value="2022-11-16T15:00:00+01:00"/> -->
-   <authoredOn value="<REPLACE-WITH-DATE-TIME>"/>
-	<requester>
-		<type value="Organization" />
-		<identifier>
-			<system value="http://dsf.dev/sid/organization-identifier" />
-			<!-- Example: <value value="forschen-fuer-gesundheit.de"/> -->
-          <value value="<REPLACE-WITH-HRP-ORGANIZATION-IDENTIFIER>"/>
-		</identifier>
-	</requester>
-	<restriction>
-		<recipient>
-			<type value="Organization" />
-			<identifier>
-				<system value="http://dsf.dev/sid/organization-identifier" />
-				<!-- Example: <value value="forschen-fuer-gesundheit.de"/> -->
-         		<value value="<REPLACE-WITH-HRP-ORGANIZATION-IDENTIFIER>"/>
-			</identifier>
-		</recipient>
-	</restriction>
-	<input>
-		<type>
-			<coding>
-				<system value="http://dsf.dev/fhir/CodeSystem/bpmn-message" />
-				<code value="message-name" />
-			</coding>
-		</type>
-		<valueString value="coordinateDataSharing" />
-	</input>
-	<input>
-		<type>
-			<coding>
-				<system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing" />
-				<code value="project-identifier" />
-			</coding>
-		</type>
-		<valueIdentifier>
-			<system value="http://medizininformatik-initiative.de/sid/project-identifier" />
-			<!-- Example: <value value="VHF-MI-dezentral"/> -->
-          <!-- Example: <value value="VHF-MI-2-zentral"/> -->
-          <!-- Example: <value value="WE-STORM"/> -->
-          <value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
-		</valueIdentifier>
-	</input>
-	<input>
-		<type>
-			<coding>
-				<system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing" />
-				<code value="extraction-period" />
-			</coding>
-		</type>
-		<!-- Example: <valueString value="P28D" /> -->
-		<valueString value="<REPLACE-WITH-EXTRACTION-PERIOD>" />
-	</input>
-	<input>
-		<type>
-			<coding>
-				<system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing" />
-				<code value="contract-url" />
-			</coding>
-		</type>
-		<!-- Example: <valueUrl value="http://forschen-fuer-gesundheit.de/contract/VHF-MI-dezentral"/> -->
-       <!-- Example: <valueUrl value="http://forschen-fuer-gesundheit.de/contract/VHF-MI-2-zentral"/> -->
-       <!-- Example: <valueUrl value="http://forschen-fuer-gesundheit.de/contract/WE-STORM"/> -->
-       <valueUrl value="<REPLACE-WITH-CONTRACT-LOCATION-URL>"/>
-	</input>
-	<!-- Repeat the following input for every researcher which should get access to the merged project results -->
-	<input>
-		<type>
-			<coding>
-				<system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing" />
-				<code value="researcher-identifier" />
-			</coding>
-		</type>
-		<valueIdentifier>
-			<system value="http://medizininformatik-initiative.de/sid/researcher-identifier" />
-			<!-- Example: <value value="researcher-1"/> -->
-          <value value="<REPLACE-WITH-RESEARCHER-IDENTIFIER>"/>
-		</valueIdentifier>
-	</input>
-	<!-- Repeat the following input for every DIC which should provide the project results -->
-	<input>
-		<type>
-			<coding>
-				<system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing" />
-				<code value="dic-identifier" />
-			</coding>
-		</type>
-		<valueReference>
-			<type value="Organization" />
-			<identifier>
-				<system value="http://dsf.dev/sid/organization-identifier" />
-				<!-- Example: <value value="ukhd.de"/> -->
-             <value value="<REPLACE-WITH-DIC-IDENTIFIER>"/>
-			</identifier>
-		</valueReference>
-	</input>
-	<input>
-		<type>
-			<coding>
-				<system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing" />
-				<code value="dms-identifier" />
-			</coding>
-		</type>
-		<valueReference>
-			<type value="Organization" />
-			<identifier>
-				<system value="http://dsf.dev/sid/organization-identifier" />
-				<!-- Example: <value value="uniklinikum-leipzig.de"/> -->
-             <!-- Example: <value value="ukdd.de"/> -->
-             <value value="<REPLACE-WITH-COS-IDENTIFIER>"/>
-			</identifier>
-		</valueReference>
-	</input>
+    <meta>
+        <profile value="http://medizininformatik-initiative.de/fhir/StructureDefinition/task-coordinate-data-sharing|1.0"/>
+    </meta>
+    <identifier>
+        <system value="http://dsf.dev/sid/task-identifier"/>
+        <value value="http://medizininformatik-initiative.de/bpe/Process/coordinateDataSharing/1.0/coordinateDataSharing"/>
+    </identifier>
+    <instantiatesCanonical value="http://medizininformatik-initiative.de/bpe/Process/coordinateDataSharing|1.0"/>
+    <status value="requested"/>
+    <intent value="order"/>
+    <!-- Example: <authoredOn value="2022-11-16T15:00:00+01:00"/> -->
+    <authoredOn value="<REPLACE-WITH-DATE-TIME>"/>
+    <requester>
+        <type value="Organization"/>
+        <identifier>
+            <system value="http://dsf.dev/sid/organization-identifier"/>
+            <!-- Example: <value value="forschen-fuer-gesundheit.de"/> -->
+            <value value="<REPLACE-WITH-HRP-ORGANIZATION-IDENTIFIER>"/>
+        </identifier>
+    </requester>
+    <restriction>
+        <recipient>
+            <type value="Organization"/>
+            <identifier>
+                <system value="http://dsf.dev/sid/organization-identifier"/>
+                <!-- Example: <value value="forschen-fuer-gesundheit.de"/> -->
+                <value value="<REPLACE-WITH-HRP-ORGANIZATION-IDENTIFIER>"/>
+            </identifier>
+        </recipient>
+    </restriction>
+    <input>
+        <type>
+            <coding>
+                <system value="http://dsf.dev/fhir/CodeSystem/bpmn-message"/>
+                <code value="message-name"/>
+            </coding>
+        </type>
+        <valueString value="coordinateDataSharing"/>
+    </input>
+    <input>
+        <type>
+            <coding>
+                <system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing"/>
+                <code value="project-identifier"/>
+            </coding>
+        </type>
+        <valueIdentifier>
+            <system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
+            <!-- Example: <value value="VHF-MI-dezentral"/> -->
+            <!-- Example: <value value="VHF-MI-2-zentral"/> -->
+            <!-- Example: <value value="WE-STORM"/> -->
+        <value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/> </valueIdentifier>
+    </input>
+    <input>
+        <type>
+            <coding>
+                <system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing"/>
+                <code value="extraction-period"/>
+            </coding>
+        </type>
+        <!-- Example: <valueString value="P28D" /> -->
+        <valueString value="<REPLACE-WITH-EXTRACTION-PERIOD>"/>
+    </input>
+    <input>
+        <type>
+            <coding>
+                <system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing"/>
+                <code value="contract-url"/>
+            </coding>
+        </type>
+        <!-- Example: <valueUrl value="http://forschen-fuer-gesundheit.de/contract/VHF-MI-dezentral"/> -->
+        <!-- Example: <valueUrl value="http://forschen-fuer-gesundheit.de/contract/VHF-MI-2-zentral"/> -->
+        <!-- Example: <valueUrl value="http://forschen-fuer-gesundheit.de/contract/WE-STORM"/> -->
+    	 <valueUrl value="<REPLACE-WITH-CONTRACT-LOCATION-URL>"/>
+    </input>
+    <!-- Repeat the following input for every researcher which should get access to the merged project results -->
+    <input>
+        <type>
+            <coding>
+                <system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing"/>
+                <code value="researcher-identifier"/>
+            </coding>
+        </type>
+        <valueIdentifier>
+            <system value="http://medizininformatik-initiative.de/sid/researcher-identifier"/>
+            <!-- Example: <value value="researcher-1"/> -->
+            <value value="<REPLACE-WITH-RESEARCHER-IDENTIFIER>"/>
+        </valueIdentifier>
+    </input>
+    <!-- Repeat the following input for every DIC which should provide the project results -->
+    <input>
+        <type>
+            <coding>
+                <system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing"/>
+                <code value="dic-identifier"/>
+            </coding>
+        </type>
+        <valueReference>
+            <type value="Organization"/>
+            <identifier>
+                <system value="http://dsf.dev/sid/organization-identifier"/>
+                <!-- Example: <value value="ukhd.de"/> -->
+                <value value="<REPLACE-WITH-DIC-IDENTIFIER>"/>
+            </identifier>
+        </valueReference>
+    </input>
+    <input>
+        <type>
+            <coding>
+                <system value="http://medizininformatik-initiative.de/fhir/CodeSystem/data-sharing"/>
+                <code value="dms-identifier"/>
+            </coding>
+        </type>
+        <valueReference>
+            <type value="Organization"/>
+            <identifier>
+                <system value="http://dsf.dev/sid/organization-identifier"/>
+                <!-- Example: <value value="uniklinikum-leipzig.de"/> -->
+                <!-- Example: <value value="ukdd.de"/> -->
+            	   <value value="<REPLACE-WITH-COS-IDENTIFIER>"/> 
+            </identifier>
+        </valueReference>
+    </input>
 </Task>
 ```
