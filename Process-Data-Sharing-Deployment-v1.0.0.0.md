@@ -13,13 +13,11 @@ Deploying the data-sharing process plugin to the DSF involves copying the proces
    wget https://github.com/medizininformatik-initiative/mii-process-data-sharing/releases/download/v1.0.0.0-RC1/mii-process-data-sharing-1.0.0.0-RC1.jar
   ```
 
-  Make sure the process is readable by the bpe user or group, for example by executing:  
+- Make sure the process is readable by the bpe user or group, for example by executing:  
   
     ```
     sudo chmod 440 mii-process-data-sharing-1.0.0.0-RC1.jar
     sudo chown root:bpe mii-process-data-sharing-1.0.0.0-RC1.jar
-    ```
-
     ```
     
 - Modify the process exclude config in `/opt/bpe/docker-compose.yml`:
