@@ -1,6 +1,6 @@
 # MII Process Data-Sharing
 
-## v1.0.0.0 (DSF v1.0.0 / v1.1.0)
+## v1.0.0.0 (DSF v1.x)
 
 - [Process Description](Process-Data-Sharing-Description-v1.0.0.0)
 - [Process Deployment](Process-Data-Sharing-Deployment-v1.0.0.0)
