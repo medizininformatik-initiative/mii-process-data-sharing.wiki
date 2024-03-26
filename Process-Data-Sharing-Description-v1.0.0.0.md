@@ -54,6 +54,6 @@ The data-sharing **merge process** is used at a DMS to download and store result
 - Communicate successfully received data transfer Bundles from a DIC to the HRP.
 - Receive a notification about missing data transfer Bundles from a DIC.
 - If configured: Notification of the DMS via e-mail about missing data-sets from DIC.
-- Merge the received resources included in the individual data transfer Bundles to a final project result.
+- Merge the received resources included in the individual data transfer Bundles to a final project result when requested by the HRP.
 - Manually release the final merged project result.
 - Communicate the url to the HRP for researchers to access the final merged project result.
