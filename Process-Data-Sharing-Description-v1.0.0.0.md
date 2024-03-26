@@ -19,6 +19,9 @@ The data-sharing **coordinate process** is used at a HRP to prepare and coordina
 - Start the data-sharing execute subprocess at the DICs participating in the specific project.
 - Receive a notification about successfully transmitted or missing data transfer Bundles from a DIC to the DMS.
 - If configured: Notification of the HRP via e-mail about successfully transmitted or missing data transfer Bundles from a DIC to the DMS.
+- Prolong the data extraction period if not enough data transfer Bundles were received by the DMS from DICs.
+- Notify the DMS to start merging of received data transfer Bundles after the date extraction period has expired.
+- Close the data extraction period at a DIC if no data transfer Bundle was received at the DMS when starting to merge received dat transfer Bundles.
 - Receive the url from the DMS for researchers to access the final merged project result.
 
 
@@ -34,6 +37,7 @@ The data-sharing **execute process** is used at a DIC to prepare and initiate a 
 - Receive and store a receipt whether the DMS was able to successfully or erroneous retrieve the data transfer Bundle from the local DSF FHIR server.
 - If configured: Notification of the DIC via e-mail about the successful or erroneous provisioning of the transfer Bundle. An error message is sent if errors occur.
 - Automatically delete the encrypted data transfer Bundle on the local DSF FHIR server after 45 minutes or if errors occur.
+- Receive a message from the HRP to stop the process if the data extraction period has expired and no project results were provided to the DMS.
 
 ## Data-Sharing: Merge Process
 
@@ -44,7 +48,7 @@ The data-sharing **merge process** is used at a DMS to download and store result
 - Decrypt the data transfer Bundle using the private-key of the DMS.
 - Validate the data transfer Bundle.
 - Store the resources contained in the data transfer Bundle on the dedicated CDS FHIR store.
-- If configured: Notification of the DMS via e-mail about the successful storage of resources included in the data transfer Bundle and the corresponding links to access these resources.  An error message is sent errors occur.
+- If configured: Notification of the DMS via e-mail about the successful storage of resources included in the data transfer Bundle and the corresponding links to access these resources.  An error message is sent if errors occur.
 - Send a receipt whether the DMS was able to successfully or erroneous download the data transfer Bundle from the DIC DSF FHIR server.
 - Communicate successfully received data transfer Bundles from a DIC to the HRP.
 - Receive a notification about missing data transfer Bundles from a DIC.
