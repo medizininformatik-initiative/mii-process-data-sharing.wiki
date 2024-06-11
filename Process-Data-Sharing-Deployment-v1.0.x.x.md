@@ -48,9 +48,9 @@ Deploying the data-sharing process plugin to the DSF involves copying the proces
 
 ## Configuration 
 
-- The configuration of the data-sharing process is described [here](Process-Data-Sharing-Configuration-v1.0.0.0).
+- The configuration of the data-sharing process is described [here](Process-Data-Sharing-Configuration-v1.0.x.x).
 
 
 ## Preparations & Starting the Data-Sharing Coordinate Process
 
-- How to prepare the DIC CDS FHIR store before answering a manual user task and how to start the data-sharing coordinate process at a HRP is described [here](Process-Data-Sharing-Start-v1.0.0.0).
+- How to prepare the DIC CDS FHIR store before answering a manual user task and how to start the data-sharing coordinate process at a HRP is described [here](Process-Data-Sharing-Start-v1.0.x.x).

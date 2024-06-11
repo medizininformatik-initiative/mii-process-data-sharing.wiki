@@ -1,9 +1,9 @@
 The data-sharing process can be used by a Health Research Platform (HRP) to coordinate the project results aggregation from Data Integration Centers (DIC) using a Data Management Site (DMS). The infrastructure and communincation messages on which the process is based can be seen in the following figure. The organizations use the [Data Sharing Framework (DSF)](https://dsf.dev) for deployment and execution of the process.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/data-sharing-v1.0.0.0-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="figures/data-sharing-v1.0.0.0-light.svg">
-  <img alt="Data-Sharing: Process Figure" src="figures/data-sharing-v1.0.0.0-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/data-sharing-v1.0.x.x-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/data-sharing-v1.0.x.x-light.svg">
+  <img alt="Data-Sharing: Process Figure" src="figures/data-sharing-v1.0.x.x-light.svg">
 </picture>
 
 In the following descriptions is important to differentiate between the *DSF FHIR server* and the *CDS FHIR store*. The DSF FHIR server contains all FHIR resources of the DSF needed for process flow and the CDS FHIR store (shown as database symbol in the process figure) contains the project results (i.e. the actual data) to be transmitted. These are two different FHIR servers.
