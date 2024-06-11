@@ -8,7 +8,7 @@ The data-sharing process can be used by a Health Research Platform (HRP) to coor
 
 In the following descriptions is important to differentiate between the *DSF FHIR server* and the *CDS FHIR store*. The DSF FHIR server contains all FHIR resources of the DSF needed for process flow and the CDS FHIR store (shown as database symbol in the process figure) contains the project results (i.e. the actual data) to be transmitted. These are two different FHIR servers.
 
-The data-sharing process in `v1.0.0.0` is composed of 3 different subprocesses:
+The data-sharing process in `v1.0.x.x` is composed of 3 different subprocesses:
 
 
 ## Data-Sharing: Coordinate Process
