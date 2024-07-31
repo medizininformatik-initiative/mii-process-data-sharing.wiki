@@ -89,6 +89,70 @@ openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in dms_keypair.pem -out 
 - **Processes:** medizininformatik-initiativede_executeDataSharing
 - **Description:** Bearer token for authentication, set if the server containing the FHIR data requests authentication using a bearer token, cannot be set using docker secrets
 
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_TRUST_CERTIFICATES
+- **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.oauth2.trust.certificates
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_executeDataSharing
+- **Description:** Available from version `>1.0.1.0`, PEM encoded file with one or more trusted root certificate to validate the oidc provider server certificate when connecting via https
+- **Recommendation:** Use docker secret file to configure
+- **Example:** `/run/secrets/hospital_ca.pem`
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_ISSUER_URL
+- **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.oauth2.issuer.url
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_executeDataSharing
+- **Description:** Available from version `>1.0.1.0`, the url of the oidc provider to request access tokens (token endpoint)
+- **Example:** `http://foo.baz/realms/fhir-realm/protocol/openid-connect/token`
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_CLIENT_ID
+- **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.oauth2.client.id
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_executeDataSharing
+- **Description:** Available from version `>1.0.1.0`, identifier of the client (username) used for authentication when accessing the oidc provider token endpoint
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_CLIENT_PASSWORD or DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_CLIENT_PASSWORD_FILE
+- **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.oauth2.client.password
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_executeDataSharing
+- **Description:** Available from version `>1.0.1.0`, secret of the client (password) used for authentication when accessing the oidc provider token endpoint
+- **Recommendation:** Use docker secret file to configure by using *DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_CLIENT_PASSWORD_FILE*
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_PROXY_URL
+- **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.oauth2.proxy.url
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_executeDataSharing
+- **Description:** Available from version `>1.0.1.0`, proxy location, set if the oidc provider can only be reached through a proxy, uses value from DEV_DSF_PROXY_URL if not set
+- **Example:** `http://proxy.foo:8080`
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_PROXY_USERNAME
+- **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.oauth2.proxy.username
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_executeDataSharing
+- **Description:** Available from version `>1.0.1.0`, proxy username, set if the oidc provider can only be reached through a proxy which requests authentication, uses value from DEV_DSF_PROXY_USERNAME if not set
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_PROXY_PASSWORD or DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_PROXY_PASSWORD_FILE
+- **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.oauth2.proxy.password
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_executeDataSharing
+- **Description:** Available from version `>1.0.1.0`, proxy password, set if the oidc provider can only be reached through a proxy which requests authentication, uses value from DEV_DSF_PROXY_PASSWORD if not set
+- **Recommendation:** Use docker secret file to configure by using *DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_PROXY_PASSWORD_FILE*
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_TIMEOUT_CONNECT
+- **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.oauth2.timeout.connect
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_executeDataSharing
+- **Description:** Available from version `>1.0.1.0`, the timeout in milliseconds until a connection is established between the client and the oidc provider
+- **Recommendation:** Change default value only if timeout exceptions occur
+- **Default:** `20000`
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_OAUTH2_TIMEOUT_SOCKET
+- **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.oauth2.timeout.socket
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_executeDataSharing
+- **Description:** Available from version `>1.0.1.0`, maximum period of inactivity in milliseconds between two consecutive data packets of the client and the oidc provider
+- **Recommendation:** Change default value only if timeout exceptions occur
+- **Default:** `60000`
+
 ### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_CERTIFICATE
 - **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.certificate
 - **Required:** No
@@ -117,20 +181,20 @@ openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in dms_keypair.pem -out 
 - **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.proxy.url
 - **Required:** No
 - **Processes:** medizininformatik-initiativede_executeDataSharing
-- **Description:** Proxy location, set if the server containing the FHIR data can only be reached through a proxy
+- **Description:** Proxy location, set if the server containing the FHIR data can only be reached through a proxy, from version `>1.0.1.0`: uses value from DEV_DSF_PROXY_URL if not set
 - **Example:** `http://proxy.foo:8080`
 
 ### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_PROXY_USERNAME
 - **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.proxy.username
 - **Required:** No
 - **Processes:** medizininformatik-initiativede_executeDataSharing
-- **Description:** Proxy username, set if the server containing the FHIR data can only be reached through a proxy which requests authentication
+- **Description:** Proxy username, set if the server containing the FHIR data can only be reached through a proxy which requests authentication, from version `>1.0.1.0`: uses value from DEV_DSF_PROXY_USERNAME if not set
 
 ### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_PROXY_PASSWORD or DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_PROXY_PASSWORD_FILE
 - **Property:** de.medizininformatik.initiative.data.sharing.dic.fhir.server.proxy.password
 - **Required:** No
 - **Processes:** medizininformatik-initiativede_executeDataSharing
-- **Description:** Proxy password, set if the server containing the FHIR data can only be reached through a proxy which requests authentication
+- **Description:** Proxy password, set if the server containing the FHIR data can only be reached through a proxy which requests authentication, from version `>1.0.1.0`: uses value from DEV_DSF_PROXY_PASSWORD if not set
 - **Recommendation:** Use docker secret file to configure by using *DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_PROXY_PASSWORD_FILE*
 
 ### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DIC_FHIR_SERVER_CLIENT_VERBOSE
@@ -203,6 +267,70 @@ openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in dms_keypair.pem -out 
 - **Processes:** medizininformatik-initiativede_mergeDataSharing
 - **Description:** Bearer token for authentication, set if the server containing the FHIR data requests authentication using a bearer token, cannot be set using docker secrets
 
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_TRUST_CERTIFICATES
+- **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.oauth2.trust.certificates
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_mergeDataSharing
+- **Description:** Available from version `>1.0.1.0`, PEM encoded file with one or more trusted root certificate to validate the oidc provider server certificate when connecting via https
+- **Recommendation:** Use docker secret file to configure
+- **Example:** `/run/secrets/hospital_ca.pem`
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_ISSUER_URL
+- **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.oauth2.issuer.url
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_mergeDataSharing
+- **Description:** Available from version `>1.0.1.0`, the url of the oidc provider to request access tokens (token endpoint)
+- **Example:** `http://foo.baz/realms/fhir-realm/protocol/openid-connect/token`
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_CLIENT_ID
+- **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.oauth2.client.id
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_mergeDataSharing
+- **Description:** Available from version `>1.0.1.0`, identifier of the client (username) used for authentication when accessing the oidc provider token endpoint
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_CLIENT_PASSWORD or DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_CLIENT_PASSWORD_FILE
+- **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.oauth2.client.password
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_mergeDataSharing
+- **Description:** Available from version `>1.0.1.0`, secret of the client (password) used for authentication when accessing the oidc provider token endpoint
+- **Recommendation:** Use docker secret file to configure by using *DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_CLIENT_PASSWORD_FILE*
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_PROXY_URL
+- **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.oauth2.proxy.url
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_mergeDataSharing
+- **Description:** Available from version `>1.0.1.0`, proxy location, set if the oidc provider can only be reached through a proxy, uses value from DEV_DSF_PROXY_URL if not set
+- **Example:** `http://proxy.foo:8080`
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_PROXY_USERNAME
+- **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.oauth2.proxy.username
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_mergeDataSharing
+- **Description:** Available from version `>1.0.1.0`, proxy username, set if the oidc provider can only be reached through a proxy which requests authentication, uses value from DEV_DSF_PROXY_USERNAME if not set
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_PROXY_PASSWORD or DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_PROXY_PASSWORD_FILE
+- **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.oauth2.proxy.password
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_mergeDataSharing
+- **Description:** Available from version `>1.0.1.0`, proxy password, set if the oidc provider can only be reached through a proxy which requests authentication, uses value from DEV_DSF_PROXY_PASSWORD if not set
+- **Recommendation:** Use docker secret file to configure by using *DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_PROXY_PASSWORD_FILE*
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_TIMEOUT_CONNECT
+- **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.oauth2.timeout.connect
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_mergeDataSharing
+- **Description:** Available from version `>1.0.1.0`, the timeout in milliseconds until a connection is established between the client and the oidc provider
+- **Recommendation:** Change default value only if timeout exceptions occur
+- **Default:** `20000`
+
+### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_OAUTH2_TIMEOUT_SOCKET
+- **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.oauth2.timeout.socket
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_mergeDataSharing
+- **Description:** Available from version `>1.0.1.0`, maximum period of inactivity in milliseconds between two consecutive data packets of the client and the oidc provider
+- **Recommendation:** Change default value only if timeout exceptions occur
+- **Default:** `60000`
+
 ### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_CERTIFICATE
 - **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.certificate
 - **Required:** No
@@ -231,20 +359,20 @@ openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in dms_keypair.pem -out 
 - **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.proxy.url
 - **Required:** No
 - **Processes:** medizininformatik-initiativede_mergeDataSharing
-- **Description:** Proxy location, set if the server containing the FHIR data can only be reached through a proxy
+- **Description:** Proxy location, set if the server containing the FHIR data can only be reached through a proxy, from version `>1.0.1.0`: uses value from DEV_DSF_PROXY_URL if not set
 - **Example:** `http://proxy.foo:8080`
 
 ### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_PROXY_USERNAME
 - **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.proxy.username
 - **Required:** No
 - **Processes:** medizininformatik-initiativede_mergeDataSharing
-- **Description:** Proxy username, set if the server containing the FHIR data can only be reached through a proxy which requests authentication
+- **Description:** Proxy username, set if the server containing the FHIR data can only be reached through a proxy which requests authentication, from version `>1.0.1.0`: uses value from DEV_DSF_PROXY_USERNAME if not set
 
 ### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_PROXY_PASSWORD or DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_PROXY_PASSWORD_FILE
 - **Property:** de.medizininformatik.initiative.data.sharing.dms.fhir.server.proxy.password
 - **Required:** No
 - **Processes:** medizininformatik-initiativede_mergeDataSharing
-- **Description:** Proxy password, set if the server containing the FHIR data can only be reached through a proxy which requests authentication
+- **Description:** Proxy password, set if the server containing the FHIR data can only be reached through a proxy which requests authentication, from version `>1.0.1.0`: uses value from DEV_DSF_PROXY_PASSWORD if not set
 - **Recommendation:** Use docker secret file to configure by using *DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_PROXY_PASSWORD_FILE*
 
 ### DE_MEDIZININFORMATIK_INITIATIVE_DATA_SHARING_DMS_FHIR_SERVER_CLIENT_VERBOSE
