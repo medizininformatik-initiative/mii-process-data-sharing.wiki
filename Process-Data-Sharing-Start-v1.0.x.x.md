@@ -228,10 +228,6 @@ The individual parts of the command have the following meaning:
     <meta>
         <profile value="http://medizininformatik-initiative.de/fhir/StructureDefinition/task-coordinate-data-sharing|1.0"/>
     </meta>
-    <identifier>
-        <system value="http://dsf.dev/sid/task-identifier"/>
-        <value value="http://medizininformatik-initiative.de/bpe/Process/coordinateDataSharing/1.0/coordinateDataSharing"/>
-    </identifier>
     <instantiatesCanonical value="http://medizininformatik-initiative.de/bpe/Process/coordinateDataSharing|1.0"/>
     <status value="requested"/>
     <intent value="order"/>
