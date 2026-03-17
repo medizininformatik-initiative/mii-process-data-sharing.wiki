@@ -2,7 +2,7 @@ The data-sharing process can be configured using the following mandatory and opt
 
 **Important:**
 
-To receive eMail notifications, configure the [e-mail environment variables](https://dsf.dev/stable/maintain/bpe/configuration.html) described as part of the DSF BPE deployment starting with `DEV_DSF_BPE_MAIL_...`.
+To receive eMail notifications, configure the [e-mail environment variables](https://dsf.dev/operations/latest/bpe/configuration.html#dev-dsf-bpe-mail-client-certificate) described as part of the DSF BPE deployment starting with `DEV_DSF_BPE_MAIL_...`.
 
 **Especially for the DICs and the DMS it would be important to have e-mail notifications enabled in order to receive information about new manual user tasks requiring input in the DSF user interface.**
 
